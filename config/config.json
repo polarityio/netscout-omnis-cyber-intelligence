@@ -1,0 +1,81 @@
+{
+  "polarityIntegrationUuid": "16b11e8c-6816-4c54-95de-c0492d34838a",
+  "name": "NetScout Omnis Cyber Intelligence",
+  "acronym": "OCI",
+  "description": "Enrich IPv4 addresses, domains, and file hashes with NetScout Omnis Cyber Intelligence threat data powered by ATLAS Threat Intelligence. Provides verdict, risk score, threat categories, and a pivot link to the OCI Host Investigation console.",
+  "entityTypes": ["IPv4", "domain", "MD5", "SHA256"],
+  "defaultColor": "light-blue",
+  "styles": ["./styles/styles.less"],
+  "onDemandOnly": false,
+  "block": {
+    "component": {
+      "file": "./components/block.js"
+    },
+    "template": {
+      "file": "./templates/block.hbs"
+    }
+  },
+  "request": {
+    "cert": "",
+    "key": "",
+    "passphrase": "",
+    "ca": "",
+    "proxy": "",
+    "rejectUnauthorized": false
+  },
+  "logging": {
+    "level": "info"
+  },
+  "options": [
+    {
+      "key": "url",
+      "name": "OCI API Base URL",
+      "description": "The base URL for your NetScout Omnis Cyber Intelligence instance API. Do not include a trailing slash. Example: https://oci.company.com",
+      "default": "",
+      "type": "text",
+      "userCanEdit": false,
+      "adminOnly": true
+    },
+    {
+      "key": "uiUrl",
+      "name": "OCI Console UI URL",
+      "description": "The base URL for the OCI console used to generate deep-link pivot URLs (Host Investigation). Often the same as the API Base URL. Do not include a trailing slash. Example: https://oci.company.com",
+      "default": "",
+      "type": "text",
+      "userCanEdit": false,
+      "adminOnly": true
+    },
+    {
+      "key": "apiKey",
+      "name": "API Key",
+      "description": "The OCI API key used to authenticate with the OCI REST API. The key is exchanged for a session token at runtime and cached until expiry.",
+      "default": "",
+      "type": "password",
+      "userCanEdit": false,
+      "adminOnly": true
+    },
+    {
+      "key": "maxConcurrent",
+      "name": "Max Concurrent Requests",
+      "description": "Maximum number of concurrent requests to the OCI API. Reduce if you experience rate limiting. Defaults to 5.",
+      "default": 5,
+      "type": "number",
+      "userCanEdit": false,
+      "adminOnly": true
+    },
+    {
+      "key": "minTime",
+      "name": "Minimum Time Between Requests (ms)",
+      "description": "Minimum time in milliseconds between requests to the OCI API. Increase if you experience rate limiting. Defaults to 200.",
+      "default": 200,
+      "type": "number",
+      "userCanEdit": false,
+      "adminOnly": true
+    }
+  ],
+  "reducer": {
+    "details": {
+      "file": "./reducers/details.json"
+    }
+  }
+}

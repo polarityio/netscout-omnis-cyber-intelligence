@@ -1,0 +1,148 @@
+{{!-- NetScout Omnis Cyber Intelligence — Polarity block template --}}
+{{!-- NOTE (INT-1739): Field paths and deep-link patterns are hypothesized. --}}
+{{!-- Validate all data bindings against a live OCI instance before production. --}}
+
+<div class="oci-block">
+
+  {{!-- ── Deep Link (always at top per Polarity convention) ─────────────── --}}
+  {{#if details.deepLink}}
+    <div class="oci-deep-link">
+      <a href="{{details.deepLink}}" target="_blank" rel="noopener noreferrer">
+        <i class="fa fa-external-link"></i>
+        Investigate in OCI Console
+        {{#if (eq details.entityType "IPv4")}}
+          — Host View
+        {{/if}}
+      </a>
+    </div>
+  {{/if}}
+
+  {{!-- ── Verdict + Severity Row ─────────────────────────────────────────── --}}
+  <div class="oci-verdict-row">
+    <span class="oci-verdict-pill oci-verdict-{{verdictClass}}">
+      {{#if (eq details.verdict "malicious")}}
+        <i class="fa fa-exclamation-triangle"></i>
+      {{else if (eq details.verdict "suspicious")}}
+        <i class="fa fa-exclamation-circle"></i>
+      {{else if (eq details.verdict "benign")}}
+        <i class="fa fa-check-circle"></i>
+      {{else}}
+        <i class="fa fa-question-circle"></i>
+      {{/if}}
+      {{capitalize details.verdict}}
+    </span>
+
+    {{#if details.severity}}
+      <span class="oci-severity-badge oci-severity-{{severityClass}}">
+        {{capitalize details.severity}}
+      </span>
+    {{/if}}
+  </div>
+
+  {{!-- ── ATLAS Score Bar ─────────────────────────────────────────────────── --}}
+  {{#if details.atlasScore}}
+    <div class="oci-atlas-score-row">
+      <span class="oci-label">ATLAS Score</span>
+      <span class="oci-atlas-score-value oci-score-{{atlasScoreClass}}">
+        {{details.atlasScore}}<span class="oci-score-max"> / 100</span>
+      </span>
+    </div>
+  {{/if}}
+
+  {{!-- ── Threat Categories ───────────────────────────────────────────────── --}}
+  {{#if hasCategories}}
+    <div class="oci-categories-row">
+      <span class="oci-label">Categories</span>
+      <div class="oci-category-pills">
+        {{#each details.categories as |cat|}}
+          <span class="oci-category-pill">{{cat}}</span>
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
+
+  {{!-- ── Detection Metadata ─────────────────────────────────────────────── --}}
+  <div class="oci-meta-row">
+    {{#if details.detectionCount}}
+      <div class="oci-meta-item">
+        <span class="oci-label">Detections</span>
+        <span class="oci-meta-value">{{details.detectionCount}}</span>
+      </div>
+    {{/if}}
+    {{#if details.firstSeen}}
+      <div class="oci-meta-item">
+        <span class="oci-label">First Seen</span>
+        <span class="oci-meta-value">{{details.firstSeen}}</span>
+      </div>
+    {{/if}}
+    {{#if details.lastSeen}}
+      <div class="oci-meta-item">
+        <span class="oci-label">Last Seen</span>
+        <span class="oci-meta-value">{{details.lastSeen}}</span>
+      </div>
+    {{/if}}
+  </div>
+
+  {{!-- ── ATLAS Intelligence (collapsible) ─────────────────────────────── --}}
+  {{#if hasAtlas}}
+    <div class="oci-section">
+      <div class="oci-section-header" {{action "toggleAtlas"}}>
+        <span class="oci-section-title">
+          <i class="fa fa-shield"></i> ATLAS Intelligence
+        </span>
+        <i class="fa {{if atlasOpen 'fa-caret-up' 'fa-caret-down'}} oci-section-caret"></i>
+      </div>
+
+      {{#if atlasOpen}}
+        <div class="oci-section-body">
+          {{#if details.atlas.confidence}}
+            <div class="oci-field-row">
+              <span class="oci-label">Confidence</span>
+              <span class="oci-field-value">{{capitalize details.atlas.confidence}}</span>
+            </div>
+          {{/if}}
+          {{#if details.atlas.description}}
+            <div class="oci-field-row oci-description">
+              <span class="oci-label">Description</span>
+              <p class="oci-field-value">{{details.atlas.description}}</p>
+            </div>
+          {{/if}}
+        </div>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{!-- ── Related Indicators (collapsible) ─────────────────────────────── --}}
+  {{#if hasRelated}}
+    <div class="oci-section">
+      <div class="oci-section-header" {{action "toggleRelated"}}>
+        <span class="oci-section-title">
+          <i class="fa fa-link"></i> Related Indicators
+          <span class="oci-badge">{{details.relatedIndicators.length}}</span>
+        </span>
+        <i class="fa {{if relatedOpen 'fa-caret-up' 'fa-caret-down'}} oci-section-caret"></i>
+      </div>
+
+      {{#if relatedOpen}}
+        <div class="oci-section-body">
+          {{#each details.relatedIndicators as |rel|}}
+            <div class="oci-related-row">
+              <span class="oci-related-type">{{rel.type}}</span>
+              <span class="oci-related-value">{{rel.value}}</span>
+              <span class="oci-verdict-mini oci-verdict-{{rel.verdict}}">{{rel.verdict}}</span>
+            </div>
+          {{/each}}
+        </div>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{!-- ── Error State ─────────────────────────────────────────────────────── --}}
+  {{#if details.isError}}
+    <div class="oci-error">
+      <i class="fa fa-exclamation-circle"></i>
+      {{details.errorMessage}}
+    </div>
+  {{/if}}
+
+</div>

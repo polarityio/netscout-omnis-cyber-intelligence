@@ -1,0 +1,44 @@
+{
+  "fields": [
+    {
+      "field": "verdict",
+      "label": "Verdict",
+      "type": "text"
+    },
+    {
+      "field": "atlasScore",
+      "label": "ATLAS Score",
+      "type": "number"
+    },
+    {
+      "field": "severity",
+      "label": "Severity",
+      "type": "text"
+    },
+    {
+      "field": "categories",
+      "label": "Categories",
+      "type": "array"
+    },
+    {
+      "field": "detectionCount",
+      "label": "Detection Count",
+      "type": "number"
+    },
+    {
+      "field": "firstSeen",
+      "label": "First Seen",
+      "type": "text"
+    },
+    {
+      "field": "lastSeen",
+      "label": "Last Seen",
+      "type": "text"
+    },
+    {
+      "field": "deepLink",
+      "label": "OCI Console Link",
+      "type": "link"
+    }
+  ]
+}

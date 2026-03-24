@@ -1,0 +1,17 @@
+{
+  "name": "netscout-omnis-cyber-intelligence",
+  "version": "1.0.0",
+  "description": "Polarity integration for NetScout Omnis Cyber Intelligence (OCI) — enriches IPv4, domain, and file hash entities with ATLAS threat intelligence and provides pivot links to the OCI Host Investigation console.",
+  "main": "./integration.js",
+  "private": true,
+  "license": "MIT",
+  "author": "Polarity",
+  "scripts": {
+    "test": "echo \"No tests defined\" && exit 0"
+  },
+  "dependencies": {
+    "bottleneck": "^2.19.5",
+    "lodash": "^4.17.21",
+    "postman-request": "^2.88.1-postman.45"
+  }
+}
